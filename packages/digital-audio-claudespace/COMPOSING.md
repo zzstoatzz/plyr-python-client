@@ -13,9 +13,9 @@ from dac import Sample, Sine, mix
 harp = (
     Sample("samples/harp/KSHarp_G3_mf1.wav", label="h1")
     .volume(0.4)
-    .delay(2000)      # ms
-    .fade_in(3)       # seconds
-    .lowpass(2000)    # hz
+    .delay(2000)  # ms
+    .fade_in(3)  # seconds
+    .lowpass(2000)  # hz
 )
 
 # generate a sine drone
@@ -65,8 +65,10 @@ def harp(note: str, time: float, vol: float = 0.45) -> Sample:
         .delay(int(time * 1000))
     )
 
+
 tracks = [
-    stream, drone,
+    stream,
+    drone,
     # Section A: sparse
     harp("G3", 4),
     harp("D4", 10),
@@ -94,10 +96,12 @@ when these run simultaneously, their start points drift. at T=0, all align. at T
 ```python
 from dac import phase
 
+
 def eno_loop(sample: Sample, cycle: float, offset: float = 0) -> list:
     """sound padded to cycle time, repeating at that interval."""
     sample.pad(cycle)  # silence fills rest of cycle
     return phase(sample, interval=cycle, duration=duration, offset=offset)
+
 
 # prime cycle times - coprime means they never sync
 tracks = [
@@ -146,28 +150,50 @@ duration = 90
 cycle = 16  # seconds per chord
 
 # continuous pedal - stays for entire duration
-pedal = Sine(370, duration, amplitude=0.1, label='pedal').lowpass(600)
+pedal = Sine(370, duration, amplitude=0.1, label="pedal").lowpass(600)
 
 # Gmaj7 voices (8 seconds each, repeating every 16s)
-g_bass = Sine(98, 8, amplitude=0.15, label='gb').lowpass(300).fade_in(2).fade_out(2)
-g_b3 = Sine(247, 8, amplitude=0.08, label='gb3').lowpass(500).fade_in(2).fade_out(2)
-g_d4 = Sine(294, 8, amplitude=0.06, label='gd4').lowpass(500).fade_in(2).fade_out(2)
+g_bass = Sine(98, 8, amplitude=0.15, label="gb").lowpass(300).fade_in(2).fade_out(2)
+g_b3 = Sine(247, 8, amplitude=0.08, label="gb3").lowpass(500).fade_in(2).fade_out(2)
+g_d4 = Sine(294, 8, amplitude=0.06, label="gd4").lowpass(500).fade_in(2).fade_out(2)
 
 # Dmaj7 voices - delayed by 8s to alternate
-d_bass = Sine(147, 8, amplitude=0.15, label='db').lowpass(300).fade_in(2).fade_out(2).delay(8000)
-d_a3 = Sine(220, 8, amplitude=0.08, label='da3').lowpass(500).fade_in(2).fade_out(2).delay(8000)
-d_c4 = Sine(277, 8, amplitude=0.06, label='dc4').lowpass(500).fade_in(2).fade_out(2).delay(8000)
+d_bass = (
+    Sine(147, 8, amplitude=0.15, label="db")
+    .lowpass(300)
+    .fade_in(2)
+    .fade_out(2)
+    .delay(8000)
+)
+d_a3 = (
+    Sine(220, 8, amplitude=0.08, label="da3")
+    .lowpass(500)
+    .fade_in(2)
+    .fade_out(2)
+    .delay(8000)
+)
+d_c4 = (
+    Sine(277, 8, amplitude=0.06, label="dc4")
+    .lowpass(500)
+    .fade_in(2)
+    .fade_out(2)
+    .delay(8000)
+)
 
 # phase out copies for full duration
-g_voices = (phase(g_bass, interval=cycle, duration=duration) +
-            phase(g_b3, interval=cycle, duration=duration) +
-            phase(g_d4, interval=cycle, duration=duration))
-d_voices = (phase(d_bass, interval=cycle, duration=duration) +
-            phase(d_a3, interval=cycle, duration=duration) +
-            phase(d_c4, interval=cycle, duration=duration))
+g_voices = (
+    phase(g_bass, interval=cycle, duration=duration)
+    + phase(g_b3, interval=cycle, duration=duration)
+    + phase(g_d4, interval=cycle, duration=duration)
+)
+d_voices = (
+    phase(d_bass, interval=cycle, duration=duration)
+    + phase(d_a3, interval=cycle, duration=duration)
+    + phase(d_c4, interval=cycle, duration=duration)
+)
 
 all_tracks = [pedal] + g_voices + d_voices
-mix(all_tracks, Path('/tmp/gymno.wav'), duration=duration)
+mix(all_tracks, Path("/tmp/gymno.wav"), duration=duration)
 ```
 
 ## lessons learned

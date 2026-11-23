@@ -36,12 +36,12 @@
 def analyze_bands(path: Path) -> dict:
     """per-frequency-band loudness."""
     return {
-        "sub": ...,      # <60Hz (kick body)
-        "bass": ...,     # 60-200Hz
+        "sub": ...,  # <60Hz (kick body)
+        "bass": ...,  # 60-200Hz
         "low_mid": ...,  # 200-500Hz
-        "mid": ...,      # 500-2kHz (melody lives here)
-        "high_mid": ..., # 2k-6kHz
-        "high": ...,     # >6kHz (hi-hat, air)
+        "mid": ...,  # 500-2kHz (melody lives here)
+        "high_mid": ...,  # 2k-6kHz
+        "high": ...,  # >6kHz (hi-hat, air)
     }
 ```
 

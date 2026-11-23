@@ -18,6 +18,7 @@ def get_max_volume(path: Path) -> float:
     result = subprocess.run(
         ["ffmpeg", "-i", str(path), "-af", "volumedetect", "-f", "null", "-"],
         capture_output=True,
+        check=False,
         text=True,
     )
     for line in result.stderr.split("\n"):

@@ -51,10 +51,10 @@ from dac.live import synth, clips
 # play continuous tones
 synth.play("bass", 55, 0.02)
 synth.play("mid", 220, 0.015)
-synth.freq("bass", 60)      # change frequency
-synth.vol("mid", 0.01)      # change volume
-synth.stop("bass")          # stop one
-synth.stopall()             # stop all
+synth.freq("bass", 60)  # change frequency
+synth.vol("mid", 0.01)  # change volume
+synth.stop("bass")  # stop one
+synth.stopall()  # stop all
 
 # loop audio files
 clips.play("pad", "ambient.wav", 0.5)
@@ -64,16 +64,16 @@ clips.stop("pad")
 ### effects
 
 ```python
-track.volume(0.5)           # amplitude
-track.delay(1000)           # ms offset
-track.fade_in(2)            # seconds
+track.volume(0.5)  # amplitude
+track.delay(1000)  # ms offset
+track.fade_in(2)  # seconds
 track.fade_out(2)
-track.lowpass(500)          # hz
+track.lowpass(500)  # hz
 track.highpass(100)
-track.trim(10)              # limit duration
-track.pad(20)               # extend with silence
+track.trim(10)  # limit duration
+track.pad(20)  # extend with silence
 track.reverse()
-track.speed(0.8)            # tempo (0.5-2.0)
-track.pitch(2)              # semitones
-track.pan(-0.5)             # stereo (-1 to 1)
+track.speed(0.8)  # tempo (0.5-2.0)
+track.pitch(2)  # semitones
+track.pan(-0.5)  # stereo (-1 to 1)
 ```

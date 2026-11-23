@@ -146,7 +146,7 @@ async def get_previous_digest() -> PreviousDigest | None:
         post = posts.posts[0]
         return _parse_digest_post(post.record.text, post.record.created_at)
 
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001 - a missing previous digest must not fail the run
         print(f"failed to fetch previous digest: {e}")
         return None
 

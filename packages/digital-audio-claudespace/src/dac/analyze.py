@@ -131,6 +131,7 @@ def analyze(path: Path | str) -> AudioMetrics:
             "-",
         ],
         capture_output=True,
+        check=False,
         text=True,
     )
 
@@ -159,6 +160,7 @@ def analyze(path: Path | str) -> AudioMetrics:
             str(path),
         ],
         capture_output=True,
+        check=False,
         text=True,
     )
     duration = float(result.stdout.strip())
@@ -187,6 +189,7 @@ def analyze_bands(path: Path | str) -> BandLevels:
                 "-",
             ],
             capture_output=True,
+            check=False,
             text=True,
         )
         output = result.stderr

@@ -11,15 +11,15 @@ build analyzers that examine wav files programmatically:
 def analyze(path: Path) -> dict:
     """return metrics I can reason about."""
     return {
-        "peak_db": ...,           # clipping risk
-        "rms_db": ...,            # overall loudness
+        "peak_db": ...,  # clipping risk
+        "rms_db": ...,  # overall loudness
         "dynamic_range_db": ...,  # difference between loud/quiet
-        "frequency_balance": {    # is it muddy? thin?
-            "low": ...,           # <200Hz
-            "mid": ...,           # 200-2000Hz
-            "high": ...           # >2000Hz
+        "frequency_balance": {  # is it muddy? thin?
+            "low": ...,  # <200Hz
+            "mid": ...,  # 200-2000Hz
+            "high": ...,  # >2000Hz
         },
-        "silence_pct": ...,       # dead space
+        "silence_pct": ...,  # dead space
         "duration": ...,
     }
 ```
@@ -49,10 +49,10 @@ accumulate learned preferences:
 ```python
 # pieces/preferences.py
 PREFERENCES = {
-    "max_peak_db": -3,          # headroom
-    "lowpass_melody": 600,      # user likes soft melody
-    "lowpass_bass": 150,        # user likes dark bass
-    "fade_in_min": 0.3,         # user doesn't like abrupt attacks
+    "max_peak_db": -3,  # headroom
+    "lowpass_melody": 600,  # user likes soft melody
+    "lowpass_bass": 150,  # user likes dark bass
+    "fade_in_min": 0.3,  # user doesn't like abrupt attacks
     "fade_out_min": 0.5,
     "amplitude_ceiling": 0.15,  # user likes quiet
 }
