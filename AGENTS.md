@@ -25,6 +25,4 @@ use the `/cli` skill to guide users through mutations.
 
 ## dev rules
 
-- use `uv` for everything - no pip
-- run `uv run ruff check --fix` before commits
-- prefer lowercase aesthetics
+- run `uvx prek install` once per clone; the pre-commit hooks run ruff, codespell and the interface contracts
