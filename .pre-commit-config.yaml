@@ -18,6 +18,12 @@ repos:
         entry: uv run ruff format
         language: system
         types: [python]
+      - id: type-check
+        name: type check
+        entry: uv run ty check
+        language: system
+        files: (\.pyi?|pyproject\.toml)$
+        pass_filenames: false
 
   - repo: https://github.com/codespell-project/codespell
     rev: v2.4.1
