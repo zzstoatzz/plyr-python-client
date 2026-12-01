@@ -1,6 +1,7 @@
 """Downloads must use the policy endpoint and never send tokens to the CDN."""
 
 from pathlib import Path
+from typing import Any
 
 import httpx
 import pytest
@@ -31,7 +32,7 @@ async def test_download_policy_and_redirect(
     cls = httpx.AsyncClient if asynchronous else httpx.Client
     original = cls.__init__
 
-    def initialize(self: object, *args: object, **kwargs: object) -> None:
+    def initialize(self: Any, *args: Any, **kwargs: Any) -> None:
         kwargs["transport"] = httpx.MockTransport(respond)
         original(self, *args, **kwargs)
 

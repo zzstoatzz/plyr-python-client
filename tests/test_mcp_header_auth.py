@@ -2,6 +2,7 @@
 
 from collections.abc import Iterator
 from contextvars import ContextVar
+from typing import Any
 
 import httpx
 import pytest
@@ -25,7 +26,7 @@ def requests(monkeypatch: pytest.MonkeyPatch) -> Iterator[list[httpx.Request]]:
 
     original = httpx.AsyncClient.__init__
 
-    def initialize(self: httpx.AsyncClient, *args: object, **kwargs: object) -> None:
+    def initialize(self: httpx.AsyncClient, *args: Any, **kwargs: Any) -> None:
         kwargs["transport"] = httpx.MockTransport(respond)
         original(self, *args, **kwargs)
 

@@ -11,6 +11,7 @@ from plyrfm import AsyncPlyrClient, PlyrClient
 from plyrfm._internal.config import get_settings
 from plyrfm.cli import app
 from plyrfm_mcp.server import mcp
+from pydantic import BaseModel
 
 TRACK = {
     "id": 42,
@@ -191,6 +192,7 @@ CASES = [
 def serialized(value: object) -> object:
     if isinstance(value, list):
         return [serialized(item) for item in value]
+    assert isinstance(value, BaseModel)
     return value.model_dump(mode="json", by_alias=True)
 
 
@@ -248,6 +250,7 @@ async def test_same_reads(
             )
         assert actual == expected
         if operation == "tracks.get":
+            assert isinstance(expected, dict)
             assert expected["duration"] == 123
         async with Client(mcp) as client:
             result = await client.call_tool(tool, tool_args)

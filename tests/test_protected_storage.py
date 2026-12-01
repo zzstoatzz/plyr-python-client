@@ -2,7 +2,7 @@
 
 import json
 import threading
-from collections.abc import Iterator
+from collections.abc import Iterator, Mapping
 from email.parser import BytesParser
 from email.policy import default
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -36,7 +36,7 @@ def api() -> Iterator[tuple[str, Queue[dict[str, bytes]]]]:
         def log_message(self, format: str, *args: object) -> None:
             pass
 
-        def answer(self, body: dict[str, object]) -> None:
+        def answer(self, body: Mapping[str, object]) -> None:
             data = json.dumps(body).encode()
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
@@ -51,14 +51,13 @@ def api() -> Iterator[tuple[str, Queue[dict[str, bytes]]]]:
             message = BytesParser(policy=default).parsebytes(
                 f"Content-Type: {self.headers['Content-Type']}\r\n\r\n".encode() + data
             )
-            uploads.put(
-                {
-                    part.get_param(
-                        "name", header="content-disposition"
-                    ): part.get_payload(decode=True)
-                    for part in message.iter_parts()
-                }
-            )
+            fields: dict[str, bytes] = {}
+            for part in message.iter_parts():
+                name = part.get_param("name", header="content-disposition")
+                payload = part.get_payload(decode=True)
+                assert isinstance(name, str) and isinstance(payload, bytes)
+                fields[name] = payload
+            uploads.put(fields)
             self.answer({"track_id": 42})
 
         def do_GET(self) -> None:

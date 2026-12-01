@@ -56,4 +56,5 @@ async def test_sync_async_full_signatures() -> None:
                 left, right = sync, async_client
                 for name in row["sdk"].split("."):
                     left, right = getattr(left, name), getattr(right, name)
+                assert callable(left) and callable(right)
                 assert inspect.signature(left) == inspect.signature(right), row["sdk"]
