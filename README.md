@@ -1,22 +1,7 @@
-# audio tools
+# plyr-python-client (archived)
 
-monorepo for audio-related python packages.
+`plyrfm` (SDK + CLI) and `plyrfm-mcp` moved into the plyr.fm repo, with their history: https://github.com/zzstoatzz/plyr.fm/tree/main/next/python
 
-## packages
+they now talk to plyr.fm's XRPC api; `pip install -U plyrfm` gets 0.1.0+. docs: https://docs.plyr.fm/developers/python/
 
-| package | description |
-|---------|-------------|
-| [dac](./packages/digital-audio-claudespace) | programmatic music synthesis via ffmpeg |
-| [plyrfm](./packages/plyrfm) | SDK + CLI for [plyr.fm](https://plyr.fm) |
-| [plyrfm-mcp](./packages/plyrfm-mcp) | MCP server for LLM clients |
-
-## license
-
-see [LICENSE](./LICENSE).
-
-## interfaces and compatibility
-
-See [when to use MCP, CLI, SDK or HTTP](docs/interfaces.md) and the generated
-[capability table](docs/surfaces.md). Run `just check-interfaces` before a commit;
-CI also checks the current backend contract. Use `just eval-mcp --json` to audit
-an isolated Pi session against the local server.
+`dac` (digital-audio-claudespace), the music pieces and the weekly digest flow stay here, frozen.
