@@ -1,5 +1,7 @@
 # choose an interface
 
+For next.plyr.fm public WAV publishing, see [the Next client](next.md). The interfaces below target the legacy REST service.
+
 Use the surface that fits how you work. They share one API and the same SDK models;
 they have deliberately different jobs.
 
